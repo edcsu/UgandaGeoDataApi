@@ -33,10 +33,10 @@ public class GetParishByIdEndpoint(LocationHierarchyService locations)
 
         if (parish is null)
         {
-            await SendNotFoundAsync(ct);
+            await Send.NotFoundAsync(ct);
             return;
         }
 
-        await SendAsync(parish, cancellation: ct);
+        await Send.OkAsync(parish, ct);
     }
 }

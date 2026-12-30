@@ -33,10 +33,10 @@ public class GetCountyByIdEndpoint(LocationHierarchyService locations)
 
         if (county is null)
         {
-            await SendNotFoundAsync(ct);
+            await Send.NotFoundAsync(ct);
             return;
         }
 
-        await SendAsync(county, cancellation: ct);
+        await Send.OkAsync(county, ct);
     }
 }

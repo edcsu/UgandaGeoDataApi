@@ -1,7 +1,7 @@
 using FastEndpoints;
-using FastEndpoints.Swagger;
+using FastEndpoints.OpenApi;
+using Scalar.AspNetCore;
 using UgandaGeoDataApi.Features.Uganda.Services;
-using UgandaGeoDataApi.Features.Uganda.Swagger;
 using ZiggyCreatures.Caching.Fusion;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,14 +9,11 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services
     .AddFastEndpoints()
-    .SwaggerDocument(o =>
+    .OpenApiDocument(o =>
     {
-        o.DocumentSettings = s =>
-        {
-            s.Title = "Uganda GeoData API";
-            s.Version = "v1";
-            s.OperationProcessors.Add(new EndpointTextProcessor());
-        };
+        o.DocumentName = "v1";
+        o.Title = "Uganda GeoData API";
+        o.Version = "v1";
         o.AutoTagPathSegmentIndex = 0;
     });
 
@@ -30,13 +27,11 @@ builder.Services.AddScoped<LocationHierarchyService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-}
-
 app.UseHttpsRedirection();
 
-app.UseFastEndpoints()
-    .UseSwaggerGen();
+app.UseFastEndpoints();
+
+app.MapOpenApi();
+app.MapScalarApiReference("/docs");
 
 app.Run();

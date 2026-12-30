@@ -33,10 +33,10 @@ public class GetDistrictByIdEndpoint(LocationHierarchyService locations)
 
         if (district is null)
         {
-            await SendNotFoundAsync(ct);
+            await Send.NotFoundAsync(ct);
             return;
         }
 
-        await SendAsync(district, cancellation: ct);
+        await Send.OkAsync(district, ct);
     }
 }

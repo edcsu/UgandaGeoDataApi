@@ -33,6 +33,6 @@ public class GetParishesEndpoint(LocationHierarchyService locations)
     {
         var result = await locations.GetParishesAsync(req, ct);
 
-        await SendAsync(result, cancellation: ct);
+        await Send.OkAsync(result, ct);
     }
 }

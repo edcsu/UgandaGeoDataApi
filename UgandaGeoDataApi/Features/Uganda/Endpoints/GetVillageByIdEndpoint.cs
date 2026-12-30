@@ -33,10 +33,10 @@ public class GetVillageByIdEndpoint(LocationHierarchyService locations)
 
         if (village is null)
         {
-            await SendNotFoundAsync(ct);
+            await Send.NotFoundAsync(ct);
             return;
         }
 
-        await SendAsync(village, cancellation: ct);
+        await Send.OkAsync(village, ct);
     }
 }

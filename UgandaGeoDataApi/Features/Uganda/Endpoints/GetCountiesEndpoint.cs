@@ -33,6 +33,6 @@ public class GetCountiesEndpoint(LocationHierarchyService locations)
     {
         var result = await locations.GetCountiesAsync(req, ct);
 
-        await SendAsync(result, cancellation: ct);
+        await Send.OkAsync(result, ct);
     }
 }
