@@ -1,4 +1,3 @@
-using Ardalis.Result;
 using UgandaGeoDataApi.Features.Uganda.Models;
 using UgandaGeoDataApi.Features.Uganda.ViewModels;
 
@@ -6,24 +5,24 @@ namespace UgandaGeoDataApi.Features.Uganda.Services;
 
 public class LocationHierarchyService(JsonFileService files)
 {
-    public async Task<PagedResult<IReadOnlyList<DistrictViewModel>>> GetDistrictsAsync(DistrictSearchRequest request, CancellationToken cancellationToken)
+    public async Task<Page<DistrictViewModel>> GetDistrictsAsync(DistrictSearchRequest request, CancellationToken cancellationToken)
     {
         var districts = await files.GetDistrictsAsync(request, cancellationToken);
 
-        var page = districts.ToPagedResult(request.Page, request.PageSize);
+        var page = districts.ToPage(request.Page, request.PageSize);
         var viewModels = page.Value
             .Select(it => new DistrictViewModel { Id = it.Id, Name = it.Name, Link = Link(it).Link })
             .ToList();
 
-        return new PagedResult<IReadOnlyList<DistrictViewModel>>(page.PagedInfo, viewModels);
+        return new Page<DistrictViewModel>(page.PagedInfo, viewModels);
     }
 
-    public async Task<PagedResult<IReadOnlyList<CountyViewModel>>> GetCountiesAsync(CountySearchRequest request, CancellationToken cancellationToken)
+    public async Task<Page<CountyViewModel>> GetCountiesAsync(CountySearchRequest request, CancellationToken cancellationToken)
     {
         var counties = await files.GetCountiesAsync(request, cancellationToken);
         var parentsOf = await ParentsByDistrictIdAsync(cancellationToken);
 
-        var page = counties.ToPagedResult(request.Page, request.PageSize);
+        var page = counties.ToPage(request.Page, request.PageSize);
         var viewModels = page.Value
             .Select(it => new CountyViewModel
             {
@@ -35,15 +34,15 @@ public class LocationHierarchyService(JsonFileService files)
             })
             .ToList();
 
-        return new PagedResult<IReadOnlyList<CountyViewModel>>(page.PagedInfo, viewModels);
+        return new Page<CountyViewModel>(page.PagedInfo, viewModels);
     }
 
-    public async Task<PagedResult<IReadOnlyList<SubCountyViewModel>>> GetSubCountiesAsync(SubCountySearchRequest request, CancellationToken cancellationToken)
+    public async Task<Page<SubCountyViewModel>> GetSubCountiesAsync(SubCountySearchRequest request, CancellationToken cancellationToken)
     {
         var subCounties = await files.GetSubCountiesAsync(request, cancellationToken);
         var parentsOf = await ParentsByCountyIdAsync(cancellationToken);
 
-        var page = subCounties.ToPagedResult(request.Page, request.PageSize);
+        var page = subCounties.ToPage(request.Page, request.PageSize);
         var viewModels = page.Value
             .Select(it => new SubCountyViewModel
             {
@@ -55,15 +54,15 @@ public class LocationHierarchyService(JsonFileService files)
             })
             .ToList();
 
-        return new PagedResult<IReadOnlyList<SubCountyViewModel>>(page.PagedInfo, viewModels);
+        return new Page<SubCountyViewModel>(page.PagedInfo, viewModels);
     }
 
-    public async Task<PagedResult<IReadOnlyList<ParishViewModel>>> GetParishesAsync(ParishSearchRequest request, CancellationToken cancellationToken)
+    public async Task<Page<ParishViewModel>> GetParishesAsync(ParishSearchRequest request, CancellationToken cancellationToken)
     {
         var parishes = await files.GetParishesAsync(request, cancellationToken);
         var parentsOf = await ParentsBySubCountyIdAsync(cancellationToken);
 
-        var page = parishes.ToPagedResult(request.Page, request.PageSize);
+        var page = parishes.ToPage(request.Page, request.PageSize);
         var viewModels = page.Value
             .Select(it => new ParishViewModel
             {
@@ -75,15 +74,15 @@ public class LocationHierarchyService(JsonFileService files)
             })
             .ToList();
 
-        return new PagedResult<IReadOnlyList<ParishViewModel>>(page.PagedInfo, viewModels);
+        return new Page<ParishViewModel>(page.PagedInfo, viewModels);
     }
 
-    public async Task<PagedResult<IReadOnlyList<VillageViewModel>>> GetVillagesAsync(VillageSearchRequest request, CancellationToken cancellationToken)
+    public async Task<Page<VillageViewModel>> GetVillagesAsync(VillageSearchRequest request, CancellationToken cancellationToken)
     {
         var villages = await files.GetVillagesAsync(request, cancellationToken);
         var parentsOf = await ParentsByParishIdAsync(cancellationToken);
 
-        var page = villages.ToPagedResult(request.Page, request.PageSize);
+        var page = villages.ToPage(request.Page, request.PageSize);
         var viewModels = page.Value
             .Select(it => new VillageViewModel
             {
@@ -95,7 +94,7 @@ public class LocationHierarchyService(JsonFileService files)
             })
             .ToList();
 
-        return new PagedResult<IReadOnlyList<VillageViewModel>>(page.PagedInfo, viewModels);
+        return new Page<VillageViewModel>(page.PagedInfo, viewModels);
     }
 
     public async Task<DistrictDetail?> GetDistrictAsync(string id, CancellationToken cancellationToken)

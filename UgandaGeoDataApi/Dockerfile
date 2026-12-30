@@ -22,4 +22,6 @@ RUN dotnet publish "./UgandaGeoDataApi.csproj" -c $BUILD_CONFIGURATION -o /app/p
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
+# Trust the proxy's X-Forwarded-* headers so the app knows the request came in over HTTPS.
+ENV ASPNETCORE_FORWARDEDHEADERS_ENABLED=true
 ENTRYPOINT ["dotnet", "UgandaGeoDataApi.dll"]
