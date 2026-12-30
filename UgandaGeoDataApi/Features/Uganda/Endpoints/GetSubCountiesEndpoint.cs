@@ -1,4 +1,3 @@
-using Ardalis.Result;
 using FastEndpoints;
 using UgandaGeoDataApi.Features.Uganda.Services;
 using UgandaGeoDataApi.Features.Uganda.ViewModels;
@@ -6,7 +5,7 @@ using UgandaGeoDataApi.Features.Uganda.ViewModels;
 namespace UgandaGeoDataApi.Features.Uganda.Endpoints;
 
 public class GetSubCountiesEndpoint(LocationHierarchyService locations)
-    : Endpoint<SubCountySearchRequest, PagedResult<IReadOnlyList<SubCountyViewModel>>>
+    : Endpoint<SubCountySearchRequest, Page<SubCountyViewModel>>
 {
     public override void Configure()
     {

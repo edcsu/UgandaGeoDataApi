@@ -1,4 +1,3 @@
-using Ardalis.Result;
 using FastEndpoints;
 using UgandaGeoDataApi.Features.Uganda.Services;
 using UgandaGeoDataApi.Features.Uganda.ViewModels;
@@ -6,7 +5,7 @@ using UgandaGeoDataApi.Features.Uganda.ViewModels;
 namespace UgandaGeoDataApi.Features.Uganda.Endpoints;
 
 public class GetVillagesEndpoint(LocationHierarchyService locations)
-    : Endpoint<VillageSearchRequest, PagedResult<IReadOnlyList<VillageViewModel>>>
+    : Endpoint<VillageSearchRequest, Page<VillageViewModel>>
 {
     public override void Configure()
     {

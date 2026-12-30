@@ -69,7 +69,7 @@ Or use the environment variables `RateLimiting__HitLimit` and `RateLimiting__Dur
 
 Two things to know before you deploy:
 
-- Behind a proxy or load balancer, all callers share the proxy's IP, so they share one limit. The app does not read forwarded headers yet.
+- The Docker image reads the `X-Forwarded-*` headers, so limits apply to the address your proxy reports. It trusts any proxy, so don't expose the container straight to the internet. Outside Docker, set `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`.
 - Each server instance counts requests on its own.
 
 ## Browser access and security
