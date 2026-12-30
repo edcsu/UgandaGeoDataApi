@@ -33,6 +33,6 @@ public class GetVillagesEndpoint(LocationHierarchyService locations)
     {
         var result = await locations.GetVillagesAsync(req, ct);
 
-        await SendAsync(result, cancellation: ct);
+        await Send.OkAsync(result, ct);
     }
 }
