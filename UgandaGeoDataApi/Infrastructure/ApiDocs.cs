@@ -56,13 +56,6 @@ public static class ApiDocs
         curl "https://ugandageodataapi.onrender.com/api/v1/districts?name=abim"
         ```
 
-        ## Responses
-
-        Responses are JSON.
-
-        - A list has `pagedInfo` (page number, page size and totals) and `value` (the records).
-        - A single record includes its parents, its children, or both.
-
         ## Pagination and search
 
         | Parameter | Meaning |
@@ -70,25 +63,6 @@ public static class ApiDocs
         | `name` | Part of a name. Not case sensitive. |
         | `page` | Page number, starting at 1. Defaults to 1. |
         | `pageSize` | Items per page, from 1 to 500. Defaults to 50. |
-
-        ## Errors
-
-        Errors come back as [Problem Details](https://www.rfc-editor.org/rfc/rfc9457).
-
-        | Status | When |
-        |---|---|
-        | 400 | A query parameter is not valid. |
-        | 404 | Nothing has that ID. |
-        | 429 | Too many requests. |
-        | 500 | Something went wrong on the server. |
-
-        ```json
-        {
-          "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
-          "title": "Not Found",
-          "status": 404
-        }
-        ```
 
         ## Rate limiting
 
