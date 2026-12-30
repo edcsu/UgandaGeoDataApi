@@ -9,14 +9,14 @@ public class GetVillageByIdEndpoint(LocationHierarchyService locations)
 {
     public override void Configure()
     {
-        Get("/api/villages/{id}");
+        Get("/villages/{id}");
         AllowAnonymous();
         Description(b => b
             .WithSummary("Get one village")
             .WithDescription("Returns the village with the names of its parish, subcounty, county and district.")
             .ProducesProblemDetails(400, "application/json+problem")
             .ProducesProblemDetails(404, "application/json+problem")
-            .ProducesProblemFE<InternalErrorResponse>(500));
+            .ProducesProblemDetails(500, "application/problem+json"));
         Options(x => x.WithTags("Villages"));
         Summary(s =>
         {
@@ -33,10 +33,10 @@ public class GetVillageByIdEndpoint(LocationHierarchyService locations)
 
         if (village is null)
         {
-            await SendNotFoundAsync(ct);
+            await Send.ResultAsync(TypedResults.Problem(statusCode: StatusCodes.Status404NotFound));
             return;
         }
 
-        await SendAsync(village, cancellation: ct);
+        await Send.OkAsync(village, ct);
     }
 }

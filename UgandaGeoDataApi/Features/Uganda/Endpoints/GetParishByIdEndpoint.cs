@@ -9,14 +9,14 @@ public class GetParishByIdEndpoint(LocationHierarchyService locations)
 {
     public override void Configure()
     {
-        Get("/api/parishes/{id}");
+        Get("/parishes/{id}");
         AllowAnonymous();
         Description(b => b
             .WithSummary("Get one parish")
             .WithDescription("Returns the parish with the names of its subcounty, county and district, plus all of its villages.")
             .ProducesProblemDetails(400, "application/json+problem")
             .ProducesProblemDetails(404, "application/json+problem")
-            .ProducesProblemFE<InternalErrorResponse>(500));
+            .ProducesProblemDetails(500, "application/problem+json"));
         Options(x => x.WithTags("Parishes"));
         Summary(s =>
         {
@@ -33,10 +33,10 @@ public class GetParishByIdEndpoint(LocationHierarchyService locations)
 
         if (parish is null)
         {
-            await SendNotFoundAsync(ct);
+            await Send.ResultAsync(TypedResults.Problem(statusCode: StatusCodes.Status404NotFound));
             return;
         }
 
-        await SendAsync(parish, cancellation: ct);
+        await Send.OkAsync(parish, ct);
     }
 }

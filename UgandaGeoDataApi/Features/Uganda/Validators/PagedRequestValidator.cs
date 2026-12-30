@@ -11,7 +11,7 @@ public abstract class PagedRequestValidator<TRequest> : Validator<TRequest> wher
     protected PagedRequestValidator()
     {
         RuleFor(it => it.Page).GreaterThanOrEqualTo(1);
-        RuleFor(it => it.PageSize).InclusiveBetween(1, MaxPageSize);
+        RuleFor(it => it.PageSize).InclusiveBetween(1, MaxPageSize).WithName("Page Size");
     }
 }
 

@@ -10,13 +10,13 @@ public class GetDistrictsEndpoint(LocationHierarchyService locations)
 {
     public override void Configure()
     {
-        Get("/api/districts");
+        Get("/districts");
         AllowAnonymous();
         Description(b => b
             .WithSummary("List or search districts")
             .WithDescription("Returns a page of districts. Filter by name to search.")
             .ProducesProblemDetails(400, "application/json+problem")
-            .ProducesProblemFE<InternalErrorResponse>(500));
+            .ProducesProblemDetails(500, "application/problem+json"));
         Options(x => x.WithTags("Districts"));
         Summary(s =>
         {
@@ -33,6 +33,6 @@ public class GetDistrictsEndpoint(LocationHierarchyService locations)
     {
         var result = await locations.GetDistrictsAsync(req, ct);
 
-        await SendAsync(result, cancellation: ct);
+        await Send.OkAsync(result, ct);
     }
 }
