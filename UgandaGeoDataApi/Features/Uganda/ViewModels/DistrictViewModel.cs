@@ -8,6 +8,8 @@ namespace UgandaGeoDataApi.Features.Uganda.ViewModels
 
         public string Name { get; set; } = default!;
 
+        public string Link { get; set; } = default!;
+
         public override string ToString() => JsonSerializer.Serialize(this);
     }
 }

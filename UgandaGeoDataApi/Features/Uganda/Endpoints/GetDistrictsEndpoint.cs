@@ -1,41 +1,38 @@
-﻿using FastEndpoints;
-using UgandaGeoDataApi.Features.Uganda.Models;
+using Ardalis.Result;
+using FastEndpoints;
 using UgandaGeoDataApi.Features.Uganda.Services;
 using UgandaGeoDataApi.Features.Uganda.ViewModels;
 
-namespace UgandaGeoDataApi.Features.Uganda.Endpoints
+namespace UgandaGeoDataApi.Features.Uganda.Endpoints;
+
+public class GetDistrictsEndpoint(LocationHierarchyService locations)
+    : Endpoint<DistrictSearchRequest, PagedResult<IReadOnlyList<DistrictViewModel>>>
 {
-    public class GetDistrictsEndpoint : Endpoint<DistrictSearchRequest, IEnumerable<DistrictViewModel>>
+    public override void Configure()
     {
-        public JsonFileService FileService { get; set; }
-
-        public override void Configure()
-        {
-            Get("/api/districts");
-            AllowAnonymous();
-            Description(b => b
-            .ProducesProblemDetails(400, "application/json+problem") //if using RFC errors 
+        Get("/api/districts");
+        AllowAnonymous();
+        Description(b => b
+            .WithSummary("List or search districts")
+            .WithDescription("Returns a page of districts. Filter by name to search.")
+            .ProducesProblemDetails(400, "application/json+problem")
             .ProducesProblemFE<InternalErrorResponse>(500));
-            Options(x => x.WithTags("Districts"));
-        }
-
-        public override async Task HandleAsync(DistrictSearchRequest req, CancellationToken ct)
+        Options(x => x.WithTags("Districts"));
+        Summary(s =>
         {
-            var districts = FileService.GetDistricts(req);
+            s.Params["name"] = "Part of the district name. Not case sensitive. Leave empty for all districts.";
+            s.Params["page"] = "Page number, starting at 1. Defaults to 1.";
+            s.Params["pageSize"] = "Items per page, from 1 to 500. Defaults to 50.";
+            s.Responses[200] = "A page of districts with paging totals. Empty if nothing matches.";
+            s.Responses[400] = "The page or page size is not valid.";
+            s.Responses[500] = "Something went wrong on the server.";
+        });
+    }
 
-            List<DistrictViewModel> viewModels = [];
-            foreach (var district in districts)
-            {
-                viewModels.Add(MapFromEntity(district));
-            };
+    public override async Task HandleAsync(DistrictSearchRequest req, CancellationToken ct)
+    {
+        var result = await locations.GetDistrictsAsync(req, ct);
 
-            await SendAsync(viewModels, cancellation: ct);
-        }
-
-        public DistrictViewModel MapFromEntity(District district) => new()
-        {
-            Id = district.Id,
-            Name = district.Name,
-        };
+        await SendAsync(result, cancellation: ct);
     }
 }

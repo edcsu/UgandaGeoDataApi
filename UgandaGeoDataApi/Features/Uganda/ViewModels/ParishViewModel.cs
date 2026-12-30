@@ -10,6 +10,10 @@ namespace UgandaGeoDataApi.Features.Uganda.ViewModels
 
         public string Subcounty { get; set; } = default!;
 
+        public string Link { get; set; } = default!;
+
+        public Parents Parents { get; set; } = default!;
+
         public override string ToString() => JsonSerializer.Serialize(this);
     }
 }
