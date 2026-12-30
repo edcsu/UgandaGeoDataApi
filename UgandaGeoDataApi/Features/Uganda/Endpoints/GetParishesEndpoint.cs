@@ -10,13 +10,13 @@ public class GetParishesEndpoint(LocationHierarchyService locations)
 {
     public override void Configure()
     {
-        Get("/api/parishes");
+        Get("/parishes");
         AllowAnonymous();
         Description(b => b
             .WithSummary("List or search parishes")
             .WithDescription("Returns a page of parishes, each with the names of its subcounty, county and district. Filter by name to search.")
             .ProducesProblemDetails(400, "application/json+problem")
-            .ProducesProblemFE<InternalErrorResponse>(500));
+            .ProducesProblemDetails(500, "application/problem+json"));
         Options(x => x.WithTags("Parishes"));
         Summary(s =>
         {

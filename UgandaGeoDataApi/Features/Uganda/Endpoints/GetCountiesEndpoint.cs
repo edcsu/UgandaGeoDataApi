@@ -10,13 +10,13 @@ public class GetCountiesEndpoint(LocationHierarchyService locations)
 {
     public override void Configure()
     {
-        Get("/api/counties");
+        Get("/counties");
         AllowAnonymous();
         Description(b => b
             .WithSummary("List or search counties")
             .WithDescription("Returns a page of counties, each with the name of its district. Filter by name to search.")
             .ProducesProblemDetails(400, "application/json+problem")
-            .ProducesProblemFE<InternalErrorResponse>(500));
+            .ProducesProblemDetails(500, "application/problem+json"));
         Options(x => x.WithTags("Counties"));
         Summary(s =>
         {

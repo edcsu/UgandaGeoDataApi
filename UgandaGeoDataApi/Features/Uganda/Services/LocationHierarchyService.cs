@@ -248,13 +248,13 @@ public class LocationHierarchyService(JsonFileService files)
             .ToList();
     }
 
-    private static LocationLink Link(District district) => new(district.Id, district.Name, $"/api/districts/{district.Id}");
+    private static LocationLink Link(District district) => new(district.Id, district.Name, $"/api/v1/districts/{district.Id}");
 
-    private static LocationLink Link(County county) => new(county.Id, county.Name, $"/api/counties/{county.Id}");
+    private static LocationLink Link(County county) => new(county.Id, county.Name, $"/api/v1/counties/{county.Id}");
 
-    private static LocationLink Link(SubCounty subCounty) => new(subCounty.Id, subCounty.Name, $"/api/subcounties/{subCounty.Id}");
+    private static LocationLink Link(SubCounty subCounty) => new(subCounty.Id, subCounty.Name, $"/api/v1/subcounties/{subCounty.Id}");
 
-    private static LocationLink Link(Parish parish) => new(parish.Id, parish.Name, $"/api/parishes/{parish.Id}");
+    private static LocationLink Link(Parish parish) => new(parish.Id, parish.Name, $"/api/v1/parishes/{parish.Id}");
 
-    private static LocationLink Link(Village village) => new(village.Id, village.Name, $"/api/villages/{village.Id}");
+    private static LocationLink Link(Village village) => new(village.Id, village.Name, $"/api/v1/villages/{village.Id}");
 }

@@ -9,14 +9,14 @@ public class GetSubCountyByIdEndpoint(LocationHierarchyService locations)
 {
     public override void Configure()
     {
-        Get("/api/subcounties/{id}");
+        Get("/subcounties/{id}");
         AllowAnonymous();
         Description(b => b
             .WithSummary("Get one subcounty")
             .WithDescription("Returns the subcounty with the names of its county and district, plus all of its parishes and villages.")
             .ProducesProblemDetails(400, "application/json+problem")
             .ProducesProblemDetails(404, "application/json+problem")
-            .ProducesProblemFE<InternalErrorResponse>(500));
+            .ProducesProblemDetails(500, "application/problem+json"));
         Options(x => x.WithTags("SubCounties"));
         Summary(s =>
         {
@@ -33,7 +33,7 @@ public class GetSubCountyByIdEndpoint(LocationHierarchyService locations)
 
         if (subCounty is null)
         {
-            await Send.NotFoundAsync(ct);
+            await Send.ResultAsync(TypedResults.Problem(statusCode: StatusCodes.Status404NotFound));
             return;
         }
 
